@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { LegacyLink } from "./LegacyLink";
 import { courseRoutes, siteRoutes } from "./routes";
 
 const courseIcons = [
@@ -22,7 +22,7 @@ export function Navbar() {
       >
         <div className="container-fluid">
           <div className="col-auto col-lg-2 me-lg-0 me-auto">
-            <Link className="navbar-brand" href="/">
+            <LegacyLink className="navbar-brand" href="/">
               <Image
                 src="/images/img/zilaun-logotrans.jpg"
                 alt=""
@@ -45,7 +45,7 @@ export function Navbar() {
                 width={152}
                 height={60}
               />
-            </Link>
+            </LegacyLink>
           </div>
           <div className="col-auto menu-order position-static">
             <button
@@ -65,15 +65,15 @@ export function Navbar() {
               <ul className="navbar-nav alt-font">
                 {siteRoutes.slice(0, 2).map((route) => (
                   <li className="nav-item" key={route.href}>
-                    <Link href={route.href} className="nav-link">
+                    <LegacyLink href={route.href} className="nav-link">
                       {route.label}
-                    </Link>
+                    </LegacyLink>
                   </li>
                 ))}
                 <li className="nav-item dropdown dropdown-with-icon">
-                  <Link href="/courses" className="nav-link">
+                  <LegacyLink href="/courses" className="nav-link">
                     Courses
-                  </Link>
+                  </LegacyLink>
                   <ul
                     className="dropdown-menu py-1"
                     aria-labelledby="navbarDropdownMenuLink"
@@ -81,7 +81,7 @@ export function Navbar() {
                   >
                     {courseRoutes.map((route, index) => (
                       <li key={route.href}>
-                        <Link
+                        <LegacyLink
                           href={route.href}
                           className="py-3 d-flex align-items-center"
                         >
@@ -91,16 +91,16 @@ export function Navbar() {
                           <div className="submenu-icon-content">
                             <span className="fw-600">{route.label}</span>
                           </div>
-                        </Link>
+                        </LegacyLink>
                       </li>
                     ))}
                   </ul>
                 </li>
                 {siteRoutes.slice(3).map((route) => (
                   <li className="nav-item" key={route.href}>
-                    <Link href={route.href} className="nav-link">
+                    <LegacyLink href={route.href} className="nav-link">
                       {route.label}
-                    </Link>
+                    </LegacyLink>
                   </li>
                 ))}
               </ul>

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { LegacyLink } from "./LegacyLink";
 import { courseRoutes, siteRoutes } from "./routes";
 
 export function Footer() {
@@ -30,7 +30,7 @@ export function Footer() {
               </h6>
             </div>
             <div className="col-auto">
-              <Link
+              <LegacyLink
                 href="/contact"
                 className="btn btn-extra-large btn-dark-gray btn-rounded btn-box-shadow btn-switch-text d-inline-block me-20px align-middle xs-m-0"
               >
@@ -42,7 +42,7 @@ export function Footer() {
                     <i className="feather icon-feather-thumbs-up" />
                   </span>
                 </span>
-              </Link>
+              </LegacyLink>
               <span className="d-block d-sm-inline-block text-dark-gray fs-19 fw-600 left-icon d-inline-block align-middle xs-mt-10px ls-minus-05px">
                 <a href="tel:917305974759">
                   <i className="feather icon-feather-phone-call" />
@@ -55,14 +55,14 @@ export function Footer() {
         <div className="container footer-dark text-center text-sm-start position-relative">
           <div className="row mb-5 sm-mb-7 xs-mb-30px">
             <div className="col-lg-3 col-md-4 col-sm-6 d-flex flex-column last-paragraph-no-margin md-mb-40px xs-mb-30px">
-              <Link href="/" className="footer-logo mb-15px d-inline-block">
+              <LegacyLink href="/" className="footer-logo mb-15px d-inline-block">
                 <Image
                   src="/images/img/zilaun-logotrans.jpg"
                   alt="footer-logo"
                   width={196}
                   height={65}
                 />
-              </Link>
+              </LegacyLink>
               <p className="lh-28">We are providing high-quality courses for about ten years.</p>
               <div className="elements-social social-text-style-01 mt-9 xs-mt-15px">
                 <ul className="small-icon light fw-500">
@@ -94,7 +94,7 @@ export function Footer() {
               <ul>
                 {courseRoutes.slice(0, 4).map((route) => (
                   <li key={route.href}>
-                    <Link href={route.href}>{route.label.replace(" Courses", " Course")}</Link>
+                    <LegacyLink href={route.href}>{route.label.replace(" Courses", " Course")}</LegacyLink>
                   </li>
                 ))}
               </ul>
@@ -104,7 +104,7 @@ export function Footer() {
               <ul>
                 {courseRoutes.slice(4).map((route) => (
                   <li key={route.href}>
-                    <Link href={route.href}>{route.label.replace(" Courses", " Course")}</Link>
+                    <LegacyLink href={route.href}>{route.label.replace(" Courses", " Course")}</LegacyLink>
                   </li>
                 ))}
               </ul>
@@ -139,9 +139,9 @@ export function Footer() {
               <ul className="footer-navbar fs-16 lh-normal">
                 {siteRoutes.map((route) => (
                   <li className="nav-item" key={route.href}>
-                    <Link href={route.href} className="nav-link">
+                    <LegacyLink href={route.href} className="nav-link">
                       {route.label}
-                    </Link>
+                    </LegacyLink>
                   </li>
                 ))}
               </ul>
